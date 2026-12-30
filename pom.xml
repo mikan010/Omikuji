@@ -4,14 +4,14 @@
 
     <groupId>com.github.mikan010</groupId>
     <artifactId>Omikuji</artifactId>
-    <version>1.0.5-forked-0.1.6</version>
+    <version>1.0.5-forked-0.1.7</version>
 
     <name>${project.artifactId}</name>
     <description>Omikuji plugin</description>
 
     <properties>
         <java.version>25</java.version>
-        <paper.api.version>1.21.11-R0.1-SNAPSHOT</paper.api.version>
+        <paper.api.version>26.3.build.278-stable</paper.api.version>
         <lombok.version>1.18.42</lombok.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
