@@ -3,7 +3,7 @@
 おみくじを実装するPluginです。  
 動作期待バージョン: 1.21.11, 26.3, 26.4.1  
 必要なJava: Java 25以上  
-動作確認済みバージョン: 1.21.11
+動作確認済みバージョン: 1.21.11, 26.3, 26.4.1  
 ダウンロードは[こちら](https://github.com/mikan010/Omikuji/releases/latest)
 
 ## Fork / Upstream（重要）
