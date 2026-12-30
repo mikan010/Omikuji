@@ -9,7 +9,6 @@ import com.github.siloneco.omikuji.listener.WinningInventoryDisposeListener;
 import com.github.siloneco.omikuji.utility.Chat;
 import com.github.siloneco.omikuji.utility.ItemStackLog;
 import com.github.siloneco.omikuji.utility.MessageBridge;
-import com.github.siloneco.omikuji.utility.VersionUtils;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -21,6 +20,7 @@ import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -192,11 +192,11 @@ public class Omikuji extends JavaPlugin {
                 }
 
                 if (getPluginConfig().getResultTitle() != null) {
-                    VersionUtils.sendTitle(
+                    p.sendTitle(
                             getPluginConfig().getResultTitle()
                                     .replace("%RESULT%", result.getDisplayTitle())
                                     .replace("%PREFIX%", pluginConfig.getPrefix()),
-                            0, 100, 20, p
+                            "", 0, 100, 20
                     );
                 }
 
@@ -208,7 +208,7 @@ public class Omikuji extends JavaPlugin {
                     );
                 }
 
-                VersionUtils.playLevelUpSound(p);
+                p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1, 1);
 
                 if (result.getItems().isEmpty()) {
                     return;

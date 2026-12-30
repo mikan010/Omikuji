@@ -4,7 +4,6 @@ import com.github.siloneco.omikuji.Omikuji;
 import com.github.siloneco.omikuji.WinningInventoryContainer;
 import com.github.siloneco.omikuji.utility.Chat;
 import com.github.siloneco.omikuji.utility.ItemStackLog;
-import com.github.siloneco.omikuji.utility.VersionUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -28,7 +27,7 @@ public class WinningInventoryDisposeListener implements Listener {
         Player p = (Player) e.getPlayer();
         Inventory inv = e.getInventory();
 
-        String title = VersionUtils.getInventoryTitle(e.getView(), inv);
+        String title = e.getView().getTitle();
 
         if (title == null) {
             return;
