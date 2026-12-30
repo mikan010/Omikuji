@@ -3,7 +3,6 @@ package com.github.siloneco.omikuji.listener;
 import com.github.siloneco.omikuji.Omikuji;
 import com.github.siloneco.omikuji.OmikujiResult;
 import com.github.siloneco.omikuji.utility.Chat;
-import com.github.siloneco.omikuji.utility.VersionUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -27,7 +26,7 @@ public class ItemRegisterListener implements Listener {
         Player p = (Player) e.getPlayer();
         Inventory inv = e.getInventory();
 
-        String title = VersionUtils.getInventoryTitle(e.getView(), inv);
+        String title = e.getView().getTitle();
 
         if (title == null) {
             return;

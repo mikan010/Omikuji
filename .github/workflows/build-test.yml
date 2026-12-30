@@ -3,13 +3,13 @@ name: Build & Test (Maven)
 on:
   push:
     paths:
-      - "dev_mikan010/**"
-      - "main/**"
+      - "src/**"
+      - "pom.xml"
       - ".github/workflows/build-test.yml"
   pull_request:
     paths:
-      - "dev_mikan010/**"
-      - "main/**"
+      - "src/**"
+      - "pom.xml"
       - ".github/workflows/build-test.yml"
 
 permissions:
@@ -21,10 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [dev_mikan010, main]
-    defaults:
-      run:
-        working-directory: ${{ matrix.module }}
+        paper: ["1.21.11-R0.1-SNAPSHOT", "26.3.build.278-stable", "26.4.1.build.94-beta"]
 
     steps:
       - uses: actions/checkout@v4
@@ -37,4 +34,4 @@ jobs:
 
       - run: java -version
       - run: mvn -version
-      - run: mvn -B -ntp verify
+      - run: mvn -B -ntp verify -Dpaper.api.version=${{ matrix.paper }}

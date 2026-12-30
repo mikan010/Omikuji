@@ -2,7 +2,6 @@ package com.github.siloneco.omikuji.listener;
 
 import com.github.siloneco.omikuji.Omikuji;
 import com.github.siloneco.omikuji.utility.Chat;
-import com.github.siloneco.omikuji.utility.VersionUtils;
 import java.util.HashMap;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -54,7 +53,7 @@ public class SignListener implements Listener {
             return;
         }
 
-        if (b == null || !VersionUtils.isSign(b)) {
+        if (b == null || !isSign(b)) {
             return;
         }
 
@@ -66,9 +65,6 @@ public class SignListener implements Listener {
         e.setCancelled(true);
         e.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
         e.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
-
-        lastExecuted.put(p.getUniqueId(), System.currentTimeMillis());
-        plugin.execute(p);
 
         if (!p.hasPermission("omikuji.allowdraw")) {
             p.sendMessage(Chat.f("{0} &c権限がありません！", plugin.getPluginConfig().getPrefix()));
@@ -82,5 +78,9 @@ public class SignListener implements Listener {
 
         lastExecuted.put(p.getUniqueId(), System.currentTimeMillis());
         plugin.execute(p);
+    }
+
+    private static boolean isSign(Block block) {
+        return block.getType().toString().endsWith("_SIGN");
     }
 }
