@@ -66,9 +66,6 @@ public class SignListener implements Listener {
         e.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
         e.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
 
-        lastExecuted.put(p.getUniqueId(), System.currentTimeMillis());
-        plugin.execute(p);
-
         if (!p.hasPermission("omikuji.allowdraw")) {
             p.sendMessage(Chat.f("{0} &c権限がありません！", plugin.getPluginConfig().getPrefix()));
             return;
